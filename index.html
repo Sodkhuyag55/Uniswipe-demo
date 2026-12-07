@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UniSwipe Demo</title>
+  <style>
+    body { max-width: 28rem; margin: 3rem auto; padding: 1rem;
+           font: 1rem system-ui; background: #fff8f5; color: #2e2925; }
+    article { background: white; padding: 1.25rem; border-radius: 1rem; }
+    button { min-height: 44px; padding: 0.5rem 1rem; }
+  </style>
+</head>
+<body>
+  <h1>UniSwipe</h1>
+  <article>
+    <h2>Hoshikawa University</h2>
+    <p>Tokyo, Japan · Fictional demo university</p>
+    <button id="save">Save university</button>
+    <p id="status" role="status"></p>
+  </article>
+  <script>
+    const key = "uniswipe-demo-hoshikawa";
+    const status = document.getElementById("status");
+    if (localStorage.getItem(key)) status.textContent = "Saved on this device.";
+    document.getElementById("save").addEventListener("click", () => {
+      localStorage.setItem(key, "saved");
+      status.textContent = "Saved on this device.";
+    });
+  </script>
+</body>
+</html>
